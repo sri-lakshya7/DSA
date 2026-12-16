@@ -4,7 +4,7 @@ class Solution {
         for (int i=0; i<land.length; i++) {
             for(int j=0; j<land[i].length; j++) {
                 if (land[i][j] == 1)
-                bfs(land, lst, i, j);
+                mark(land, lst, i, j);
             }
         }
         int[][] arr = new int[lst.size()][];
@@ -15,36 +15,17 @@ class Solution {
         return arr;
     }
 
-    private void bfs(int[][] land, List<int[]> lst, int i, int j) {
-        int[] arr = new int[4];
-        arr[0] = i; arr[1] = j;
-        Queue<Integer> q = new ArrayDeque<>();
-        land[i][j] = 2;
-        q.offer(i);
-        q.offer(j);
+    private void mark(int[][] land, List<int[]> lst, int i, int j) {
+        int r = i, c = j;
+        while (c+1 < land[0].length && land[r][c+1] == 1) c++;
+        while (r+1 < land.length && land[r+1][c] == 1) r++;
 
-        while(!q.isEmpty()) {
-            int r = q.poll(); 
-            int c = q.poll();
+        lst.add(new int[]{i,j,r,c});
 
-            // land[r][c] = 2;
-            i = r; j = c;
-            
-            if(r+1 < land.length && land[r+1][c] == 1) {
-                land[r+1][c] = 2;
-                q.offer(r+1);
-                q.offer(c);
-            }
-
-            if (c+1 < land[0].length && land[r][c+1] == 1) {
-                land[r][c+1] = 2;
-                q.offer(r);
-                q.offer(c+1);
+        for (int a = i; a <= r; a++) {
+            for (int b = j; b <= c; b++) {
+                land[a][b] = 2;
             }
         }
-
-        arr[2] = i;
-        arr[3] = j;
-        lst.add(arr);
     }
 }
