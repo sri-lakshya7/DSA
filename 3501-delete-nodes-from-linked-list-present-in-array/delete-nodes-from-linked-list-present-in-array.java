@@ -16,13 +16,9 @@ class Solution {
         while (set.contains(head.val)) head = head.next;
         ListNode fir = null, sec = head;
         while (sec != null) {
-            if (set.contains(sec.val)) {
-                fir.next = sec.next;
-                sec = sec.next;
-            } else {
-                fir = sec;
-                sec = sec.next;
-            }
+            if (set.contains(sec.val)) fir.next = sec.next;
+            else fir = sec;
+            sec = sec.next;
         }
         return head;
     }
