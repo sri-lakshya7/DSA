@@ -1,9 +1,12 @@
 class Solution {
     public String longestCommonPrefix(String[] strs) {
+        
         StringBuilder sb = new StringBuilder();
         sb.append(strs[0]);
 
         for (String str: strs) {
+            if (str.length() == 0 || sb.isEmpty()) return "";
+            System.out.println("Hey");
             findPrefix(sb, str);
         }
 
