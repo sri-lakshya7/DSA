@@ -1,13 +1,14 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        HashSet<Integer> set = new HashSet<>();
-        for (int bulb: bulbs) {
-            if (!set.add(bulb)) set.remove(bulb);
-        }
+        boolean[] map = new boolean[101];
 
-        List<Integer> lst = new ArrayList<>(set);
-        Collections.sort(lst);
+        for (int bulb: bulbs)
+            map[bulb] = !map[bulb];
 
+        List<Integer> lst = new ArrayList<>();
+        for (int i = 1; i <= 100; i++)
+            if(map[i]) lst.add(i);
+        
         return lst;
     }
 }
