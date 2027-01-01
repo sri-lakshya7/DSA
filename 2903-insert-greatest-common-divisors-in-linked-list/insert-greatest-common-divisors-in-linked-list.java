@@ -21,8 +21,6 @@ class Solution {
     }
 
     private int gcd(int a, int b) {
-        a = Math.abs(a);
-        b = Math.abs(b);
         if (a < b) {
             int temp = a;
             a = b;
